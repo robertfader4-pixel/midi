@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editor MIDI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div class="blob blob-a"></div>
+<div class="blob blob-b"></div>
+
+<header class="bar">
+  <div class="brand">
+    <h1>Editor MIDI</h1>
+    <span class="badge">PROYECTO NUEVO · V1</span>
+  </div>
+  <div class="controls">
+    <button id="btn-open" class="btn">Abrir .mid</button>
+    <button id="btn-export" class="btn">Exportar .mid</button>
+    <button id="btn-undo" class="btn" title="Deshacer (Ctrl+Z)">Deshacer</button>
+    <button id="btn-clear" class="btn danger">Limpiar</button>
+  </div>
+  <div class="controls">
+    <button id="btn-play" class="btn accent big">▶ Reproducir</button>
+    <label class="field">Pulso
+      <input id="in-bpm" type="number" min="20" max="300" step="1" value="120">
+    </label>
+    <label class="field">Rejilla
+      <select id="in-snap">
+        <option value="1">1/1</option>
+        <option value="2">1/2</option>
+        <option value="4" selected>1/4</option>
+        <option value="8">1/8</option>
+        <option value="16">1/16</option>
+      </select>
+    </label>
+    <label class="field">Zoom
+      <select id="in-zoom">
+        <option value="0.5">50%</option>
+        <option value="1" selected>100%</option>
+        <option value="2">200%</option>
+        <option value="4">400%</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main id="roll-wrap">
+  <canvas id="roll"></canvas>
+  <canvas id="keys"></canvas>
+  <canvas id="overlay"></canvas>
+  <input id="file-in" type="file" accept=".mid,.midi,audio/midi" hidden>
+</main>
+
+<footer class="hint">
+  <span><b>Clic</b> crear nota</span>
+  <span><b>Arrastrar</b> mover</span>
+  <span><b>Borde</b> estirar</span>
+  <span><b>Clic derecho</b> borrar</span>
+  <span><b>Supr</b> borrar seleccionada</span>
+  <span><b>Espacio</b> reproducir</span>
+  <span><b>Ctrl+Z</b> deshacer</span>
+  <span id="status"></span>
+</footer>
+
+<script src="midi.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
