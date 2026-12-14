@@ -7,7 +7,8 @@ Editor de MIDI multipista en el navegador, sin dependencias ni instalación.
 - **Piano roll** con teclado lateral (A0–C8), rejilla y números de compás.
 - **Pistas**: lista al estilo de un estudio — nombre, canal, instrumento General MIDI (los 128 sonidos), Mute/Solo, volumen, percusión en el canal 10. Botones «+ Pista» y «+ Percusión».
 - **Edición**: clic crea una nota, arrastre la mueve, el borde derecho la estira, clic derecho la borra, `Supr` borra la seleccionada, `Ctrl+Z` deshace. La rueda del ratón sobre una nota cambia su **velocidad**.
-- **Instrumentos**: cada pista suena con una síntesis propia según su instrumento GM (pianos, órganos, cuerdas, bronces, bajos, pads…). La percusión usa golpes reales: bombo, caja, hi-hat cerrado y abierto, crash, ride y toms.
+- **Инструменты**: карандаш (клик — создать ноту, растягивать — тянуть), ластик (клик или протянуть по нотам — стереть), рука (переместить полотно). Рядом с полотном.
+- **Sonido**: síntesis por capas (2–4 osciladores por instrumento, ADSR, filtro con envolvente, vibrato en cuerdas/leads), reverb por convolución y compresor en el master. La percusión tiene click en el bombo.
 - **Reproducción**: `Espacio` o botón ▶, con loop opcional y seguimiento automático de la vista.
 - **Cuantizar**: alinea la pista activa a la rejilla elegida.
 - **Abrir `.mid`**: formatos 0 y 1; cada canal se convierte en una pista, conservando instrumentos y velocidades. SMPTE no soportado todavía.

@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <div class="blob blob-a"></div>
@@ -60,6 +60,12 @@
     <div id="track-list"></div>
   </aside>
 
+  <nav class="tools" id="tools">
+    <button id="tool-pencil" class="tool-btn on" title="Lápiz: clic crea una nota, arrastre la estira">✏</button>
+    <button id="tool-eraser" class="tool-btn" title="Borrador: clic o arrastre sobre las notas las borra">⌫</button>
+    <button id="tool-hand" class="tool-btn" title="Mano: arrastrar para mover la vista">✋</button>
+  </nav>
+
   <section id="roll-area">
     <div id="roll-wrap">
       <canvas id="roll"></canvas>
@@ -86,15 +92,16 @@
   <span><b>Piano</b>: clic para tocar</span>
   <span><b>Z S X D C…</b> teclado</span>
   <span><b>● Grabar</b> graba en la pista activa</span>
-  <span><b>Clic en roll</b> crear nota</span>
-  <span><b>Clic derecho</b> borrar</span>
+  <span><b>✏ Lápiz</b> crear/estirar</span>
+  <span><b>⌫</b> borrar notas</span>
+  <span><b>✋</b> mover vista</span>
   <span><b>Rueda</b> velocidad</span>
   <span><b>Espacio</b> reproducir</span>
   <span><b>Ctrl+Z</b> deshacer</span>
   <span id="status"></span>
 </footer>
 
-<script src="midi.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="midi.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

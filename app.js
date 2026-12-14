@@ -36,23 +36,80 @@ const GM_PROGRAMS = [
   'Guitar Fret Noise','Breath Noise','Seashore','Bird Tweet','Telephone Ring','Helicopter','Applause','Gunshot'
 ];
 
-/* parámetros de síntesis por familia GM (program >> 4) */
-const SYNTH_PRESETS = [
-  { type: 'triangle', a: 0.006, r: 0.15, g: 1.0 },
-  { type: 'sine',     a: 0.005, r: 0.35, g: 0.9 },
-  { type: 'square',   a: 0.02,  r: 0.08, g: 0.5, duo: true },
-  { type: 'sawtooth', a: 0.007, r: 0.20, g: 0.7 },
-  { type: 'triangle', a: 0.01,  r: 0.14, g: 1.2 },
-  { type: 'sawtooth', a: 0.14,  r: 0.35, g: 0.55, duo: true },
-  { type: 'sawtooth', a: 0.10,  r: 0.30, g: 0.55, duo: true },
-  { type: 'sawtooth', a: 0.045, r: 0.15, g: 0.7 },
-  { type: 'square',   a: 0.04,  r: 0.15, g: 0.5 },
-  { type: 'sine',     a: 0.04,  r: 0.25, g: 0.8 },
-  { type: 'sawtooth', a: 0.015, r: 0.12, g: 0.65 },
-  { type: 'sawtooth', a: 0.25,  r: 0.50, g: 0.45, duo: true },
-  { type: 'triangle', a: 0.01,  r: 0.2,  g: 0.8 },
+/* банко de sonidos: пресеты por familia GM (program >> 4) */
+/* t = tipo de onda, m = multiplicador de frecuencia, d = desafinación en cents,
+   g = ganancia; adsr: ataque, caída, sostenimiento, liberación;
+   flt: envolvente del filtro paso-bajo (from -> to en t segundos) */
+const PRESETS = [
+  { // 0 pianos y teclas
+    oscs: [{ t: 'triangle', g: 1 }, { t: 'sine', m: 2, g: 0.4 }, { t: 'sine', d: -5, g: 0.18 }],
+    adsr: { a: 0.003, d: 1.6, s: 0.1, r: 0.35 },
+    flt: { from: 5000, to: 800, t: 1.5, q: 0.8 },
+  },
+  { // 1 percusión cromática (campanas, cajas de música)
+    oscs: [{ t: 'sine', g: 1 }, { t: 'sine', m: 2, g: 0.7 }, { t: 'sine', m: 3, g: 0.25 }],
+    adsr: { a: 0.002, d: 0.9, s: 0, r: 0.6 },
+    flt: { from: 6000, to: 2500, t: 0.8, q: 0.7 },
+  },
+  { // 2 órganos (aditivo)
+    oscs: [{ t: 'sine', g: 0.9 }, { t: 'sine', m: 2, g: 0.45 }, { t: 'sine', m: 3, g: 0.2 }, { t: 'square', g: 0.14 }],
+    adsr: { a: 0.015, d: 0.2, s: 1, r: 0.12 },
+    flt: { from: 2800, to: 2800, t: 0, q: 0.5 },
+  },
+  { // 3 guitarras (punteado)
+    oscs: [{ t: 'sawtooth', g: 0.8 }, { t: 'sawtooth', d: 7, g: 0.55 }, { t: 'sine', m: 2, g: 0.12 }],
+    adsr: { a: 0.004, d: 1.1, s: 0, r: 0.3 },
+    flt: { from: 3800, to: 750, t: 0.9, q: 1.1 },
+  },
+  { // 4 bajos
+    oscs: [{ t: 'sawtooth', g: 0.75 }, { t: 'sine', m: 0.5, g: 0.9 }, { t: 'sine', g: 0.4 }],
+    adsr: { a: 0.008, d: 0.4, s: 0.7, r: 0.15 },
+    flt: { from: 1200, to: 500, t: 0.3, q: 0.9 },
+  },
+  { // 5 cuerdas (ensemble)
+    oscs: [{ t: 'sawtooth', g: 0.5 }, { t: 'sawtooth', d: -8, g: 0.45 }, { t: 'sawtooth', d: 8, g: 0.45 }],
+    adsr: { a: 0.16, d: 0.4, s: 0.85, r: 0.5 },
+    flt: { from: 2400, to: 2400, t: 0, q: 0.6 },
+    vib: 5.2,
+  },
+  { // 6 bronces
+    oscs: [{ t: 'sawtooth', g: 0.85 }, { t: 'square', g: 0.3 }],
+    adsr: { a: 0.05, d: 0.25, s: 0.8, r: 0.2 },
+    flt: { from: 700, to: 2600, t: 0.12, q: 1.2 },
+  },
+  { // 7 maderas y cañas
+    oscs: [{ t: 'square', g: 0.55 }, { t: 'sawtooth', g: 0.4 }, { t: 'sine', m: 2, g: 0.12 }],
+    adsr: { a: 0.035, d: 0.2, s: 0.8, r: 0.16 },
+    flt: { from: 2200, to: 1800, t: 0.4, q: 0.7 },
+  },
+  { // 8 leads
+    oscs: [{ t: 'sawtooth', g: 0.8 }, { t: 'sawtooth', d: 9, g: 0.4 }],
+    adsr: { a: 0.01, d: 0.3, s: 0.75, r: 0.14 },
+    flt: { from: 1400, to: 3600, t: 0.25, q: 1.4 },
+    vib: 5.6,
+  },
+  { // 9 pads
+    oscs: [{ t: 'sawtooth', g: 0.45 }, { t: 'sawtooth', d: -11, g: 0.4 }, { t: 'sawtooth', d: 11, g: 0.4 }, { t: 'sine', g: 0.3 }],
+    adsr: { a: 0.5, d: 0.5, s: 0.85, r: 1.1 },
+    flt: { from: 1900, to: 1900, t: 0, q: 0.5 },
+  },
+  { // 10 efectos
+    oscs: [{ t: 'sine', g: 0.9 }, { t: 'square', d: 12, g: 0.25 }, { t: 'sawtooth', m: 1.01, g: 0.2 }],
+    adsr: { a: 0.04, d: 0.4, s: 0.6, r: 0.5 },
+    flt: { from: 3000, to: 3000, t: 0, q: 0.7 },
+  },
+  { // 11 étnicos y punteados
+    oscs: [{ t: 'triangle', g: 0.9 }, { t: 'sawtooth', g: 0.3 }],
+    adsr: { a: 0.002, d: 1.0, s: 0, r: 0.28 },
+    flt: { from: 3500, to: 650, t: 0.5, q: 1.0 },
+  },
+  { // 12 sfx y percusión melódica
+    oscs: [{ t: 'sine', m: 2, g: 0.9 }, { t: 'sine', g: 0.5 }, { t: 'square', g: 0.1 }],
+    adsr: { a: 0.002, d: 0.5, s: 0, r: 0.3 },
+    flt: { from: 4500, to: 1500, t: 0.4, q: 0.8 },
+  },
 ];
-const presetFor = (program) => SYNTH_PRESETS[(program >> 4) % SYNTH_PRESETS.length] || SYNTH_PRESETS[12];
+const presetFor = (program) => PRESETS[(program >> 4) % PRESETS.length] || PRESETS[0];
 
 /* ---------- DOM ---------- */
 const wrap = document.getElementById('roll-wrap');
@@ -94,6 +151,7 @@ let selected = null;
 let undoStack = [];
 
 let audioCtx = null;
+let masterIn = null;
 let noiseBuf = null;
 let playing = false;
 let loop = false;
@@ -107,6 +165,7 @@ let activePitches = new Set();
 let voices = [];
 
 let drag = null;
+let tool = 'pencil';
 let saveTimer = 0;
 
 /* piano tocable */
@@ -615,6 +674,7 @@ function releaseNote(p) {
       h.og.gain.setValueAtTime(cur, now);
       h.og.gain.exponentialRampToValueAtTime(0.0001, now + r);
       for (const o of h.oscs) { try { o.stop(now + r + 0.06); } catch (_) {} }
+      if (h.lfo) { try { h.lfo.stop(now + r + 0.06); } catch (_) {} }
     }
     if (h.n) {
       const end = Math.max(h.n.s + snapBeat(), q(currentBeat()));
@@ -638,34 +698,51 @@ function startHold(p, vel, tr, recNote) {
   }
   const preset = presetFor(tr.program || 0);
   const freq = 440 * Math.pow(2, (p - 69) / 12);
-  const A = Math.max(0.002, preset.a);
-  const vol = (vel / 127) * 0.24 * preset.g * (tr.volume == null ? 80 : tr.volume) / 100;
+  const A = Math.max(0.002, preset.adsr.a);
+  const vol = (vel / 127) * 0.2 * preset.g * (tr.volume == null ? 80 : tr.volume) / 100;
 
   const og = audioCtx.createGain();
   const f = audioCtx.createBiquadFilter();
   f.type = 'lowpass';
-  f.frequency.value = Math.min(9000, Math.max(600, freq * 3.5));
+  f.frequency.setValueAtTime(preset.flt.from, now);
+  if (preset.flt.t > 0) f.frequency.exponentialRampToValueAtTime(preset.flt.to, now + preset.flt.t);
+  else f.frequency.value = preset.flt.from;
+  f.Q.value = preset.flt.q;
   og.connect(f);
-  f.connect(audioCtx.destination);
+  f.connect(masterIn);
 
-  const mk = (detuneMul, gMul) => {
+  const oscs = [];
+  for (const spec of preset.oscs) {
     const o = audioCtx.createOscillator();
-    o.type = preset.type;
-    o.frequency.value = freq * detuneMul;
+    o.type = spec.t;
+    o.frequency.value = freq * (spec.m || 1);
+    if (spec.d) o.detune.value = spec.d;
     const og2 = audioCtx.createGain();
-    og2.gain.value = gMul;
+    og2.gain.value = spec.g;
     o.connect(og2);
     og2.connect(og);
-    return o;
-  };
-  const oscs = [mk(1, 1)];
-  if (preset.duo) oscs.push(mk(1.004, 0.45));
+    oscs.push(o);
+  }
+
+  let lfo = null;
+  if (preset.vib) {
+    lfo = audioCtx.createOscillator();
+    lfo.frequency.value = preset.vib;
+    const lg = audioCtx.createGain();
+    lg.gain.value = 6;
+    lfo.connect(lg);
+    for (const o of oscs) lg.connect(o.detune);
+  }
 
   og.gain.setValueAtTime(0.0001, now);
   og.gain.linearRampToValueAtTime(vol, now + A);
+  if (preset.adsr.d > 0) {
+    og.gain.exponentialRampToValueAtTime(Math.max(vol * preset.adsr.s, 0.0001), now + A + preset.adsr.d);
+  }
   for (const o of oscs) o.start(now);
+  if (lfo) lfo.start(now);
 
-  held.set(p, { oscs, og, tr, r: preset.r, n: recNote });
+  held.set(p, { oscs, og, tr, r: preset.adsr.r, n: recNote, lfo });
   voices.push({ o: oscs[0], g: og });
   if (voices.length > 400) voices.splice(0, voices.length - 400);
 }
@@ -697,12 +774,30 @@ function hitAny(x, y) {
 }
 
 roll.addEventListener('pointerdown', (e) => {
-  if (playing) return;
   if (e.button === 2) return;
+  if (tool === 'hand') {
+    roll.setPointerCapture(e.pointerId);
+    drag = { mode: 'pan', sx: e.clientX, sy: e.clientY, sl: wrap.scrollLeft, st: wrap.scrollTop };
+    return;
+  }
+  if (playing) return;
   const x = e.offsetX, y = e.offsetY;
   const beat = beatFromX(x);
   if (beat < 0) return;
   const pitch = pitchAt(y);
+  if (tool === 'eraser') {
+    const tr0 = activeTrack();
+    const hit0 = hitActive(x, y);
+    if (hit0) {
+      pushUndo();
+      tr0.notes.splice(tr0.notes.indexOf(hit0), 1);
+      if (selected && selected.note === hit0) selected = null;
+      renderRoll();
+      touch();
+    }
+    drag = { mode: 'erase' };
+    return;
+  }
   roll.setPointerCapture(e.pointerId);
 
   const any = hitAny(x, y);
@@ -741,10 +836,27 @@ roll.addEventListener('pointerdown', (e) => {
 });
 
 roll.addEventListener('pointermove', (e) => {
+  if (drag && drag.mode === 'pan') {
+    wrap.scrollLeft = drag.sl - (e.clientX - drag.sx);
+    wrap.scrollTop = drag.st - (e.clientY - drag.sy);
+    return;
+  }
+  if (drag && drag.mode === 'erase') {
+    const tr0 = activeTrack();
+    const hit0 = hitActive(e.offsetX, e.offsetY);
+    if (hit0) {
+      tr0.notes.splice(tr0.notes.indexOf(hit0), 1);
+      if (selected && selected.note === hit0) selected = null;
+      renderRoll();
+      touch();
+    }
+    return;
+  }
   if (!drag) {
+    if (tool !== 'pencil') return;
     const x = e.offsetX, y = e.offsetY;
     const hit = hitActive(x, y);
-    if (!hit) roll.style.cursor = 'default';
+    if (!hit) roll.style.cursor = 'crosshair';
     else roll.style.cursor = (KEYS_W + hit.s * zoom + Math.max(6, hit.d * zoom - 1) - x <= 7) ? 'ew-resize' : 'grab';
     return;
   }
@@ -839,8 +951,7 @@ function audible(tr) {
 }
 
 function startPlayback() {
-  audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-  if (audioCtx.state === 'suspended') audioCtx.resume();
+  ensureAudio();
   playQueue = [];
   for (const tr of project.tracks) {
     if (!audible(tr)) continue;
@@ -924,39 +1035,101 @@ function playNote(n, tr, tOn, tOff) {
 
   const preset = presetFor(tr.program || 0);
   const freq = 440 * Math.pow(2, (n.p - 69) / 12);
-  const A = Math.max(0.002, Math.min(preset.a, (tOff - tOn) * 0.5));
-  const vol = vel * 0.24 * preset.g;
+  const vol = vel * 0.2 * preset.g;
+  playOscs(preset, freq, vol, tOn, tOff, tg);
+  if (voices.length > 400) voices.splice(0, voices.length - 400);
+}
 
+/* construye osciladores + filtro + envolvente ADSR; devuelve el tiempo de parada */
+function playOscs(preset, freq, vol, tOn, tOff, dest) {
+  const { a, d, s, r } = preset.adsr;
   const og = audioCtx.createGain();
   const f = audioCtx.createBiquadFilter();
   f.type = 'lowpass';
-  f.frequency.value = Math.min(9000, Math.max(600, freq * 3.5));
+  f.frequency.setValueAtTime(preset.flt.from, tOn);
+  if (preset.flt.t > 0) f.frequency.exponentialRampToValueAtTime(preset.flt.to, tOn + preset.flt.t);
+  else f.frequency.value = preset.flt.from;
+  f.Q.value = preset.flt.q;
   og.connect(f);
-  f.connect(tg);
+  f.connect(dest);
 
-  const mk = (detuneMul, gMul) => {
+  const oscs = [];
+  for (const spec of preset.oscs) {
     const o = audioCtx.createOscillator();
-    o.type = preset.type;
-    o.frequency.value = freq * detuneMul;
+    o.type = spec.t;
+    o.frequency.value = freq * (spec.m || 1);
+    if (spec.d) o.detune.value = spec.d;
     const og2 = audioCtx.createGain();
-    og2.gain.value = gMul;
+    og2.gain.value = spec.g;
     o.connect(og2);
     og2.connect(og);
-    return o;
-  };
+    oscs.push(o);
+  }
 
-  const oscs = [mk(1, 1)];
-  if (preset.duo) oscs.push(mk(1.004, 0.45));
+  let lfo = null;
+  if (preset.vib) {
+    lfo = audioCtx.createOscillator();
+    lfo.frequency.value = preset.vib;
+    const lg = audioCtx.createGain();
+    lg.gain.value = 6;
+    lfo.connect(lg);
+    for (const o of oscs) lg.connect(o.detune);
+  }
 
   og.gain.setValueAtTime(0.0001, tOn);
-  og.gain.linearRampToValueAtTime(vol, tOn + A);
-  const relStart = Math.max(tOn + A, tOff);
-  og.gain.setValueAtTime(vol, relStart);
-  og.gain.exponentialRampToValueAtTime(0.0001, relStart + preset.r);
-
-  const stopT = relStart + preset.r + 0.06;
+  og.gain.linearRampToValueAtTime(vol, tOn + a);
+  const dEnd = tOn + a + d;
+  const sus = Math.max(vol * s, 0.0001);
+  if (d > 0) og.gain.exponentialRampToValueAtTime(sus, dEnd);
+  else og.gain.setValueAtTime(Math.max(vol, 0.0001), Math.min(dEnd, tOff));
+  const relStart = Math.max(dEnd, tOff);
+  og.gain.setValueAtTime(Math.max(vol * (s || 1), 0.0001), relStart);
+  og.gain.exponentialRampToValueAtTime(0.0001, relStart + r);
+  const stopT = relStart + r + 0.06;
   for (const o of oscs) { o.start(tOn); o.stop(stopT); voices.push({ o, g: og }); }
-  if (voices.length > 400) voices.splice(0, voices.length - 400);
+  if (lfo) { lfo.start(tOn); lfo.stop(stopT); }
+  return stopT;
+}
+
+function makeImpulse(ctx, dur, decay) {
+  const sr = ctx.sampleRate, len = Math.floor(sr * dur);
+  const buf = ctx.createBuffer(2, len, sr);
+  for (let c = 0; c < 2; c++) {
+    const d = buf.getChannelData(c);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay);
+  }
+  return buf;
+}
+
+/* cadena maestra: mezcla seca + reverb por convolución + compresor */
+function ensureAudio() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    masterIn = audioCtx.createGain();
+    masterIn.gain.value = 0.9;
+    const comp = audioCtx.createDynamicsCompressor();
+    comp.threshold.value = -14;
+    comp.knee.value = 22;
+    comp.ratio.value = 5;
+    comp.attack.value = 0.004;
+    comp.release.value = 0.25;
+    const dry = audioCtx.createGain();
+    dry.gain.value = 0.82;
+    const send = audioCtx.createGain();
+    send.gain.value = 0.17;
+    const conv = audioCtx.createConvolver();
+    conv.buffer = makeImpulse(audioCtx, 1.9, 2.4);
+    const wet = audioCtx.createGain();
+    wet.gain.value = 0.9;
+    masterIn.connect(dry);
+    dry.connect(comp);
+    masterIn.connect(send);
+    send.connect(conv);
+    conv.connect(wet);
+    wet.connect(comp);
+    comp.connect(audioCtx.destination);
+  }
+  if (audioCtx.state === 'suspended') audioCtx.resume();
 }
 
 function getNoise(ctx) {
@@ -997,7 +1170,7 @@ function playDrum(p, vel, t, dest) {
     voices.push({ o, g });
   };
 
-  if (p === 35 || p === 36) toneDrop(130, 42, 0.16, 1.1);
+  if (p === 35 || p === 36) { toneDrop(130, 42, 0.16, 1.1); noiseHit(0.02, 4000, 'highpass', 0.45); }
   else if (p === 38 || p === 37 || p === 39) { toneDrop(210, 160, 0.06, 0.4); noiseHit(0.14, 2200, 'bandpass', 0.9); }
   else if (p === 42 || p === 44) noiseHit(0.045, 8000, 'highpass', 0.5);
   else if (p === 46) noiseHit(0.35, 7500, 'highpass', 0.45);
@@ -1069,6 +1242,18 @@ btnRec.addEventListener('click', () => {
   }
 });
 btnLoop.addEventListener('click', () => { loop = !loop; btnLoop.classList.toggle('on', loop); status(loop ? 'Repetición activada.' : 'Repetición desactivada.'); });
+
+/* herramientas: lápiz, borrador, mano */
+function setTool(t) {
+  tool = t;
+  roll.className = 'tool-' + t;
+  document.getElementById('tool-pencil').classList.toggle('on', t === 'pencil');
+  document.getElementById('tool-eraser').classList.toggle('on', t === 'eraser');
+  document.getElementById('tool-hand').classList.toggle('on', t === 'hand');
+}
+document.getElementById('tool-pencil').addEventListener('click', () => { setTool('pencil'); status('Lápiz: clic crea, arrastre estira.'); });
+document.getElementById('tool-eraser').addEventListener('click', () => { setTool('eraser'); status('Borrador: clic o arrastre sobre la nota la borra.'); });
+document.getElementById('tool-hand').addEventListener('click', () => { setTool('hand'); status('Mano: arrastrá para mover la vista.'); });
 
 inBpm.addEventListener('change', () => {
   project.bpm = Math.min(300, Math.max(20, Number(inBpm.value) || 120));
