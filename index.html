@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <div class="blob blob-a"></div>
@@ -16,16 +16,17 @@
 <header class="bar">
   <div class="brand">
     <h1>Editor MIDI</h1>
-    <span class="badge">PROYECTO NUEVO · V1</span>
+    <span class="badge">MULTIPISTA · V2</span>
   </div>
   <div class="controls">
     <button id="btn-open" class="btn">Abrir .mid</button>
     <button id="btn-export" class="btn">Exportar .mid</button>
+    <button id="btn-quantize" class="btn">Cuantizar</button>
     <button id="btn-undo" class="btn" title="Deshacer (Ctrl+Z)">Deshacer</button>
-    <button id="btn-clear" class="btn danger">Limpiar</button>
   </div>
   <div class="controls">
     <button id="btn-play" class="btn accent big">▶ Reproducir</button>
+    <button id="btn-loop" class="btn icon" title="Repetir (loop)">↻</button>
     <label class="field">Pulso
       <input id="in-bpm" type="number" min="20" max="300" step="1" value="120">
     </label>
@@ -49,11 +50,24 @@
   </div>
 </header>
 
-<main id="roll-wrap">
-  <canvas id="roll"></canvas>
-  <canvas id="keys"></canvas>
-  <canvas id="overlay"></canvas>
-  <input id="file-in" type="file" accept=".mid,.midi,audio/midi" hidden>
+<main class="workspace">
+  <aside id="tracks-panel">
+    <div class="panel-head">
+      <span>Pistas</span>
+      <button id="btn-add-track" class="btn tiny" title="Nueva pista melódica">+ Pista</button>
+      <button id="btn-add-drums" class="btn tiny" title="Pista de percusión (canal 10)">+ Percusión</button>
+    </div>
+    <div id="track-list"></div>
+  </aside>
+
+  <section id="roll-area">
+    <div id="roll-wrap">
+      <canvas id="roll"></canvas>
+      <canvas id="keys"></canvas>
+      <canvas id="overlay"></canvas>
+      <input id="file-in" type="file" accept=".mid,.midi,audio/midi" hidden>
+    </div>
+  </section>
 </main>
 
 <footer class="hint">
@@ -61,13 +75,14 @@
   <span><b>Arrastrar</b> mover</span>
   <span><b>Borde</b> estirar</span>
   <span><b>Clic derecho</b> borrar</span>
-  <span><b>Supr</b> borrar seleccionada</span>
+  <span><b>Supr</b> borrar</span>
+  <span><b>Rueda sobre nota</b> velocidad</span>
   <span><b>Espacio</b> reproducir</span>
   <span><b>Ctrl+Z</b> deshacer</span>
   <span id="status"></span>
 </footer>
 
-<script src="midi.js?v=1"></script>
-<script src="app.js?v=1"></script>
+<script src="midi.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

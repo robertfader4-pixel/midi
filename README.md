@@ -1,35 +1,37 @@
 # Editor MIDI
 
-Editor de MIDI ligero, sin dependencias: un solo piano roll en el navegador.
+Editor de MIDI multipista en el navegador, sin dependencias ni instalación.
 
-## Qué hace la versión 1
+## Qué hace (v2)
 
 - **Piano roll** con teclado lateral (A0–C8), rejilla y números de compás.
-- **Edición**: clic para crear una nota, arrastre para moverla, borde derecho para estirarla, clic derecho para borrarla, `Supr` borra la seleccionada, `Ctrl+Z` deshace.
-- **Reproducción** con sonido propio del navegador (Web Audio): `Espacio` o el botón ▶.
-- **Pulso (BPM)**, rejilla (1/1 … 1/16) y zoom ajustables.
-- **Abrir `.mid`**: lee archivos MIDI estándar (formatos 0 y 1; SMPTE todavía no) y fusiona las notas de todas las pistas en el piano roll, conservando el canal de cada una como color.
-- **Exportar `.mid`**: escribe un archivo MIDI estándar (formato 0) que cualquier programa (GarageBand, FL Studio, MuseScore, Ableton…) puede abrir.
+- **Pistas**: lista al estilo de un estudio — nombre, canal, instrumento General MIDI (los 128 sonidos), Mute/Solo, volumen, percusión en el canal 10. Botones «+ Pista» y «+ Percusión».
+- **Edición**: clic crea una nota, arrastre la mueve, el borde derecho la estira, clic derecho la borra, `Supr` borra la seleccionada, `Ctrl+Z` deshace. La rueda del ratón sobre una nota cambia su **velocidad**.
+- **Instrumentos**: cada pista suena con una síntesis propia según su instrumento GM (pianos, órganos, cuerdas, bronces, bajos, pads…). La percusión usa golpes reales: bombo, caja, hi-hat cerrado y abierto, crash, ride y toms.
+- **Reproducción**: `Espacio` o botón ▶, con loop opcional y seguimiento automático de la vista.
+- **Cuantizar**: alinea la pista activa a la rejilla elegida.
+- **Abrir `.mid`**: formatos 0 y 1; cada canal se convierte en una pista, conservando instrumentos y velocidades. SMPTE no soportado todavía.
+- **Exportar `.mid`**: formato 1 (pista de tempo + una pista por canal), con program changes incluidos — abre en GarageBand, FL Studio, MuseScore, Ableton, etc.
+- **Autoguardado**: el proyecto se guarda solo en el navegador (localStorage) y vuelve al abrir la página.
 
 ## Cómo usarlo
 
-No hay pasos de instalación ni compilación. Basta con abrir `index.html` en el navegador
-(o servir la carpeta con cualquier servidor estático, por ejemplo `python3 -m http.server`).
+Abrí `index.html` en el navegador, o serví la carpeta con `python3 -m http.server`.
 
 ## Estructura
 
 | Archivo     | Qué es |
 |-------------|--------|
 | `index.html` | Página y controles |
-| `style.css`  | Estilo: noche violeta-cian, tarjeta de vidrio |
-| `app.js`     | Editor, interacción, reproducción |
-| `midi.js`    | Lector/escritor de archivos MIDI (sin dependencias) |
+| `style.css`  | Estilo: noche violeta-cian, panel de vidrio |
+| `app.js`     | Editor, pistas, síntesis, reproducción |
+| `midi.js`    | Lector/escritor MIDI multitrack (sin dependencias) |
+| `preludio.mid` | Ejemplo exportado por el propio editor |
 
 ## Próximos pasos posibles
 
-- Varios canales/instrumentos editables por pista.
-- Copiar y pegar, selección múltiple, cuantizar.
-- Grabación desde teclado MIDI (Web MIDI API).
-- Ajuste de velocidad (velocity) por nota.
+- Vista de partitura, lista de eventos, letra y marcadores.
+- Copiar/pegar, selección múltiple, grabación desde teclado MIDI (Web MIDI).
+- Control de envío a los 128 controles (sustain, expresión).
 
 Hecho a mano — la señal no duerme. 🎹
