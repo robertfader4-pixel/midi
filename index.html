@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <div class="blob blob-a"></div>
@@ -70,19 +70,31 @@
   </section>
 </main>
 
+<footer class="kbd-bar">
+  <div class="kbd-left">
+    <button id="btn-rec" class="btn rec">● Grabar</button>
+    <div class="oct">
+      <button id="oct-down" class="btn tiny2" title="Octava abajo">‹</button>
+      <span id="oct-label">C4</span>
+      <button id="oct-up" class="btn tiny2" title="Octava arriba">›</button>
+    </div>
+  </div>
+  <canvas id="piano"></canvas>
+</footer>
+
 <footer class="hint">
-  <span><b>Clic</b> crear nota</span>
-  <span><b>Arrastrar</b> mover</span>
-  <span><b>Borde</b> estirar</span>
+  <span><b>Piano</b>: clic para tocar</span>
+  <span><b>Z S X D C…</b> teclado</span>
+  <span><b>● Grabar</b> graba en la pista activa</span>
+  <span><b>Clic en roll</b> crear nota</span>
   <span><b>Clic derecho</b> borrar</span>
-  <span><b>Supr</b> borrar</span>
-  <span><b>Rueda sobre nota</b> velocidad</span>
+  <span><b>Rueda</b> velocidad</span>
   <span><b>Espacio</b> reproducir</span>
   <span><b>Ctrl+Z</b> deshacer</span>
   <span id="status"></span>
 </footer>
 
-<script src="midi.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="midi.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

@@ -66,6 +66,10 @@ body {
 .btn.icon { width: 38px; padding: 8px 0; text-align: center; }
 .btn.icon.on { border-color: var(--cyan); color: var(--cyan); background: rgba(53, 224, 216, 0.12); }
 .btn.tiny { font-size: 11px; padding: 4px 9px; border-radius: 8px; }
+.btn.tiny2 { font-size: 14px; padding: 4px 10px; border-radius: 8px; }
+.btn.rec { color: #ff9a9e; }
+.btn.rec.on { color: #fff; background: linear-gradient(120deg, #e0356b, #b7234e); border-color: transparent; animation: recpulse 1.2s ease-in-out infinite; }
+@keyframes recpulse { 50% { filter: brightness(1.25); } }
 .btn:disabled { opacity: 0.4; cursor: default; }
 
 .field { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); }
@@ -156,10 +160,34 @@ body {
 #roll { display: block; }
 #keys, #overlay { position: absolute; top: 0; left: 0; pointer-events: none; }
 
+/* ---- piano abajo ---- */
+.kbd-bar {
+  position: relative; z-index: 2;
+  display: flex; align-items: stretch; gap: 14px;
+  padding: 8px 16px;
+  border-top: 1px solid var(--line);
+  background: rgba(15, 9, 26, 0.85);
+  backdrop-filter: blur(14px);
+}
+.kbd-left {
+  display: flex; flex-direction: column; justify-content: center; gap: 8px;
+  flex: none; width: 120px;
+}
+.oct { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+#oct-label { font-weight: 600; color: var(--ink); width: 26px; text-align: center; }
+#piano {
+  flex: 1; min-width: 0;
+  height: 92px;
+  display: block;
+  border-radius: 6px;
+  cursor: pointer;
+  touch-action: none;
+}
+
 .hint {
   position: relative; z-index: 2;
-  display: flex; gap: 20px; flex-wrap: wrap;
-  padding: 8px 18px;
+  display: flex; gap: 18px; flex-wrap: wrap;
+  padding: 7px 18px;
   font-size: 12px; color: var(--muted);
   border-top: 1px solid var(--line);
   background: rgba(15, 9, 26, 0.75);
